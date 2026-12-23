@@ -4,15 +4,23 @@ import { useEffect, useState } from "react";
 import { getGallery, type GalleryItem } from "@/lib/admin-store";
 import { X } from "lucide-react";
 
+const INITIAL_GALLERY: GalleryItem[] = [
+  { id: "g1", url: "/uploads/cafe-exterior.jpg", caption: "Cafe Exterior · Near Shivaji Circle", type: "gallery" },
+  { id: "g2", url: "/uploads/cafe-interior.jpg", caption: "AC Seating & Comfortable Dine-in", type: "gallery" },
+  { id: "g3", url: "/uploads/cheese-lava-burger.jpg", caption: "Molten Cheese Lava Burger", type: "gallery" },
+  { id: "g4", url: "/uploads/paneer-makhani-pizza.jpg", caption: "Fresh 7-Inch Pan Pizzas", type: "gallery" },
+  { id: "g5", url: "/uploads/peri-peri-french-fries.jpg", caption: "Crispy Peri Peri Fries", type: "gallery" },
+  { id: "g6", url: "/uploads/oreo-crumble-shake.jpg", caption: "Thick Shakes & Mojitos", type: "gallery" },
+];
+
 export default function Gallery() {
-  const [items, setItems] = useState<GalleryItem[]>([]);
+  const [items, setItems] = useState<GalleryItem[]>(INITIAL_GALLERY);
   const [selected, setSelected] = useState<GalleryItem | null>(null);
 
   useEffect(() => {
-    setItems(getGallery());
+    const saved = getGallery();
+    if (saved && saved.length > 0) setItems(saved);
   }, []);
-
-  if (items.length === 0) return null;
 
   return (
     <section id="gallery" className="py-14 bg-offwhite">
